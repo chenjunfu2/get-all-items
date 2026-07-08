@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.item.Item;
 import net.minecraft.resource.Resource;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Language;
 import org.slf4j.Logger;
@@ -34,16 +35,18 @@ public class GetAllItemsClient implements ClientModInitializer {
             dispatcher.register(ClientCommandManager.literal("export-all-items")
                     .executes(context -> {
                         // 命令触发时才执行导出，确保资源管理器可用
-                        exportItems();
+						context.getSource().sendFeedback(Text.literal("导出中"));
+                        boolean b = exportItems();
+						context.getSource().sendFeedback(Text.literal(b ? "导出完成" : "导出失败"));
                         return 1;
                     })
             );
         });
     }
 	
-	public void exportItems()
+	public boolean exportItems()
 	{
-		LOGGER.info("itemRegistry init!");//执行到此注册表已初始化完成
+		LOGGER.info("write items to file");
 		
 		//获取语言
 		var zh_cn = loadTranslations("zh_cn");
@@ -91,8 +94,10 @@ public class GetAllItemsClient implements ClientModInitializer {
 			
 			Files.writeString(outputFile, json);
 			LOGGER.info("Json file written: {}", outputFile);
+			return true;
 		} catch (IOException e) {
 			LOGGER.error("Json file write fail: {}", e.toString());
+			return false;
 		}
 	}
 	

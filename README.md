@@ -1,9 +1,3 @@
 # Get All Items
-
-## Setup
-
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
-
-## License
-
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+获取MC物品注册表，以堆叠数-物品列表\[中文: 英文\]形式给出  
+启动游戏后，进入任意世界，输入命令: /export-all-items 即可导出物品列表，输出位置为当前MC版本文件夹  
