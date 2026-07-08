@@ -62,8 +62,7 @@ public class GetAllItemsClient implements ClientModInitializer {
     		String zh_translated = zh_cn.get(translationKey);
     		String en_translated = en_us.get(translationKey);
 		
-    		String displayName = "";
-			
+    		String displayName = itemName + ": ";
 			displayName += (zh_translated != null) ? zh_translated : "";
 			displayName += ": ";
 			displayName += (en_translated != null) ? en_translated : "";
