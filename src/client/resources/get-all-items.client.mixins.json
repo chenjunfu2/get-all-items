@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "chenjunfu2.getallitems.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"ItemsMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
